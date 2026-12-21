@@ -48,3 +48,9 @@ on public.profiles for update
 to authenticated
 using ((select auth.uid()) = id)
 with check ((select auth.uid()) = id);
+
+
+
+-- 4. Let logged-in users use the profiles table (RLS still limits them to their own row)
+grant usage on schema public to authenticated;
+grant select, update on public.profiles to authenticated;
