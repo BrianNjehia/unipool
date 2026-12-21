@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export default function DashboardPage() {
@@ -49,6 +50,13 @@ export default function DashboardPage() {
         Welcome{name ? `, ${name}` : ""}!
       </h1>
       <p className="mt-2 text-gray-600">Signed in as {email}</p>
+
+      <Link
+        href="/profile"
+        className="mt-6 mr-3 inline-block rounded border border-gray-800 px-4 py-2 text-gray-800"
+      >
+        Edit profile
+      </Link>
       <button
         onClick={handleLogout}
         className="mt-6 rounded bg-gray-800 px-4 py-2 text-white"
