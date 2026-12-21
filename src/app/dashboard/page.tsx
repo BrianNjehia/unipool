@@ -51,18 +51,26 @@ export default function DashboardPage() {
       </h1>
       <p className="mt-2 text-gray-600">Signed in as {email}</p>
 
-      <Link
-        href="/profile"
-        className="mt-6 mr-3 inline-block rounded border border-gray-800 px-4 py-2 text-gray-800"
-      >
-        Edit profile
-      </Link>
-      <button
-        onClick={handleLogout}
-        className="mt-6 rounded bg-gray-800 px-4 py-2 text-white"
-      >
-        Log out
-      </button>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link
+          href="/rides"
+          className="rounded bg-blue-600 px-4 py-2 text-white"
+        >
+          Find rides
+        </Link>
+        <Link
+          href="/profile"
+          className="rounded border border-gray-800 px-4 py-2 text-gray-800"
+        >
+          Edit profile
+        </Link>
+        <button
+          onClick={handleLogout}
+          className="rounded bg-gray-800 px-4 py-2 text-white"
+        >
+          Log out
+        </button>
+      </div>
     </main>
   );
 }
