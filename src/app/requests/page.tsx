@@ -105,6 +105,25 @@ export default function RequestsPage() {
     }
   }
 
+  async function completeRide(rideId: string) {
+    if (!window.confirm("Mark this ride as completed?")) return;
+
+    setError("");
+    setBusyId(rideId);
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("rides")
+      .update({ status: "completed" })
+      .eq("id", rideId);
+    setBusyId("");
+
+    if (error) {
+      setError(error.message);
+    } else {
+      await load();
+    }
+  }
+
   if (!ready) {
     return <main className="p-6 text-gray-600">Loading...</main>;
   }
@@ -185,6 +204,14 @@ export default function RequestsPage() {
                 );
               })}
             </ul>
+
+            <button
+              onClick={() => completeRide(ride.id)}
+              disabled={busyId === ride.id}
+              className="mt-4 w-full rounded border border-gray-800 px-3 py-2 text-sm font-medium text-gray-800 disabled:opacity-50"
+            >
+              Mark ride as completed
+            </button>
           </section>
         );
       })}
