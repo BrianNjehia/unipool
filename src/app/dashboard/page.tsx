@@ -59,6 +59,12 @@ export default function DashboardPage() {
           Find rides
         </Link>
         <Link
+          href="/trips"
+          className="rounded border border-gray-800 px-4 py-2 text-gray-800"
+        >
+          My trips
+        </Link>
+        <Link
           href="/profile"
           className="rounded border border-gray-800 px-4 py-2 text-gray-800"
         >
